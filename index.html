@@ -170,6 +170,8 @@ em{color:var(--rose);font-style:italic}
 .opts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;margin-top:10px}
 .opt{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--ink);border-radius:16px;padding:15px 16px;font:500 16px Inter,sans-serif;cursor:pointer;transition:transform .2s,opacity .35s,border-color .2s}
 .opt:hover{border-color:var(--rose)}
+.opts.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+.opt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .opt.right{border-color:var(--rose);background:rgba(242,167,184,.18)}
 .opt.wrong{animation:shake .4s;border-color:#ff6b6b}
 .opt.gone{opacity:0;transform:scale(.8);pointer-events:none}
@@ -200,7 +202,7 @@ em{color:var(--rose);font-style:italic}
   <p class="reply" id="reply" aria-live="polite"></p>
 </section>
 <section class="step" id="s8" hidden>
-  <h2>Noted. <em>I know you so well</em> 😌</h2>
+  <h2>Noted. <em>I know us so well</em> 😌</h2>
   <p class="soft">Your answers:</p>
   <ul class="plan" id="picks"></ul>
   <div class="row">
@@ -401,15 +403,11 @@ em{font-style:normal;color:var(--rose)}
 
   // ---------- 7. silly questions ----------
   const QS = [
-    { q: "<em>PlayStation</em> or <em>going out</em>?", o: [["PlayStation 🎮", 1, "Of course 🙄 the controller wins again"], ["Going out 🌃", 1, "Ooh, look at you, social butterfly 😏"]] },
-    { q: "<em>Jollof</em> or <em>pizza</em>?", o: [["Jollof 🍛", 1, "Good choice, you have taste 😌"], ["Pizza 🍕", 1, "Pizza?! On your birthday? …fine 🙄"]] },
-    { q: "<em>Sleep in</em> or <em>early gym</em>?", o: [["Sleep in 😴", 1, "Lazy king 👑😂"], ["Early gym 🏋🏾‍♂️", 1, "Look at you, Mr Discipline 💪🏾"]] },
-    { q: "<em>Movie night</em> or <em>night drive</em>?", o: [["Movie night 🍿", 1, "I’m choosing the movie though 😌"], ["Night drive 🚗", 1, "Only if I pick the music 🎶"]] },
-    { q: "<em>Text</em> me or <em>call</em> me?", o: [["Text 💬", 1, "Text?? Call me, you coward 😂"], ["Call 📞", 1, "Correct. I like your voice 🙈"]] },
-    { q: "New <em>sneakers</em> or a new <em>game</em>?", o: [["Sneakers 👟", 1, "Sneakerhead confirmed 👟"], ["New game 🎮", 1, "So I’ll never see you again then 😭"]] },
-    { q: "Pick your <em>birthday car</em> 🔑", o: [["Accord 🚗", 1, "Humble king 😌 I respect it"], ["TRX 🛻", 1, "Big truck energy 😂 you’ll need a ladder"], ["Range 🚙", 1, "Classy… I’m in the passenger seat 💅"], ["Maybach ✨", 1, "Okay Mr Billionaire 😂 don’t forget me"]] },
-    { q: "<em>Me</em> or <em>PlayStation</em>? 😏", o: [["PlayStation 🎮", 0, "Try that again 😤"], ["You 🤍", 1, "Correct answer 😌"]] },
-    { q: "Last one: will you love me <em>forever</em>? 🤍", o: [["Yes 🤍", 1, "Correct answer 😌"], ["Forever and ever 🤍", 1, "Even better 🥹"]] }
+    { q: "Do you want to do <em>GW3</em>? 😏", o: [["Yes 😏", 1, "Sorry, pookie is on her period 😂🩸"], ["No", 1, "Hmm… suspicious 🤨"]] },
+    { q: "Do you want to go to <em>Apridede</em>? 👀", o: [["Yes", 1, "Without me?!!! 😤"], ["No", 1, "Much better 😌"]] },
+    { q: "Do you want me to <em>sit on it</em>? 😏", o: [["Yes", 1, "Oh, my knees will hurt 😩"], ["No", 1, "So… backshots! 😂"]] },
+    { q: "<em>Ginger shots</em>? 🫚", o: [["Yes", 1, "You alcoholic 😂"], ["No", 1, "Mosketto 😏"]] },
+    { q: "Choose your <em>key</em> for your birthday 🔑", o: [["Ram Rumble Bee 🐝", 1, "Bzzz 🐝 loud, just like you 😂", "https://images.pexels.com/photos/18375384/pexels-photo-18375384.jpeg?auto=compress&cs=tinysrgb&w=600"], ["Accord 🚗", 1, "Humble king 😌 I respect it", "https://images.pexels.com/photos/16387777/pexels-photo-16387777.jpeg?auto=compress&cs=tinysrgb&w=600"], ["Maybach ✨", 1, "Okay Mr Billionaire 😂 don’t forget me", "https://images.pexels.com/photos/17792392/pexels-photo-17792392.jpeg?auto=compress&cs=tinysrgb&w=600"], ["Range Rover Sport 🚙", 1, "Classy… I’m in the passenger seat 💅", "https://images.pexels.com/photos/16510641/pexels-photo-16510641.jpeg?auto=compress&cs=tinysrgb&w=600"]] },
   ];
   const picked = [];
   let qi = 0, busy = false;
@@ -419,7 +417,8 @@ em{font-style:normal;color:var(--rose)}
     $("bar").style.width = (qi / QS.length * 100) + "%";
     $("qtitle").innerHTML = q.q;
     $("reply").textContent = "";
-    $("opts").innerHTML = q.o.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join("");
+    $("opts").classList.toggle("pics", q.o.some(o => o[3]));
+    $("opts").innerHTML = q.o.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[3] ? `<img src="${o[3]}" alt="">` : ""}${o[0]}</button>`).join("");
     busy = false;
   }
   onShow.s7 = () => { qi = 0; showQ(); };
