@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy birthday C22</title>
+<meta name="claude:search" content="An elegant dark birthday surprise on a twinkling night sky with a cute cartoon cat. It is unlocked with a secret code, then reveals short typed notes, a playful Do you love me question, a birthday letter, a gallery of photos and videos, and a series of silly multiple-choice questions where wrong answers disappear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0910;--ink:#f5f0f2;--soft:#a79aa3;--rose:#f2a7b8;--rose2:#e7849b}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade,.lines p{opacity:1!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cat{width:150px;height:auto;display:block;margin:0 auto 18px;animation:bob 2.2s ease-in-out infinite}
+.cat.small{width:80px;margin-bottom:12px}
+.cat.fade{animation:inn 1s ease forwards,bob 2.2s ease-in-out 1.3s infinite}
+@keyframes bob{50%{translate:0 -7px}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.step{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 20px;max-width:620px;margin:0 auto;animation:inn .9s ease both}
+@keyframes inn{from{opacity:0;transform:translateY(14px)}}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1.15;margin:0 0 14px}
+h1{font-size:clamp(36px,9vw,54px)}
+h2{font-size:clamp(30px,7.5vw,44px)}
+em{color:var(--rose);font-style:italic}
+.soft{color:var(--soft);font-size:14px;margin:8px 0 0}
+.btn{border:0;border-radius:40px;padding:12px 30px;background:linear-gradient(90deg,var(--rose2),var(--rose));color:#2a0f17;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:22px;transition:transform .2s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.key:focus-visible,.opt:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ghost{border:1px solid rgba(255,255,255,.25);background:none;color:var(--soft);border-radius:40px;padding:10px 22px;font:500 14px Inter,sans-serif;cursor:pointer}
+.fade{opacity:0;animation:inn 1s ease forwards}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- 1. stars become a heart -->
+<section class="step" id="s1">
+  <svg class="cat fade" style="animation-delay:.3s" viewBox="0 0 120 110" aria-hidden="true">
+    <path d="M22 40 L30 8 L50 28 Z M98 40 L90 8 L70 28 Z" fill="#f4a261"/>
+    <path d="M28 32 L32 16 L44 28 Z M92 32 L88 16 L76 28 Z" fill="#ffc1d6"/>
+    <ellipse cx="60" cy="62" rx="44" ry="38" fill="#f4a261"/>
+    <circle cx="44" cy="60" r="5" fill="#2b2b2b"/><circle cx="76" cy="60" r="5" fill="#2b2b2b"/>
+    <circle cx="46" cy="58" r="1.6" fill="#fff"/><circle cx="78" cy="58" r="1.6" fill="#fff"/>
+    <ellipse cx="34" cy="72" rx="7" ry="4.5" fill="#ff8fb7" opacity=".7"/><ellipse cx="86" cy="72" rx="7" ry="4.5" fill="#ff8fb7" opacity=".7"/>
+    <path d="M56 70 L64 70 L60 74 Z" fill="#e76f51"/>
+    <path d="M60 74 Q55 80 50 76 M60 74 Q65 80 70 76" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M96 14 C96 8 104 6 106 12 C108 6 116 8 116 14 C116 22 106 26 106 30 C106 26 96 22 96 14 Z" fill="#e0245e"/>
+  </svg>
+  <h1 class="fade" style="animation-delay:1s">I made something <em>for you.</em></h1>
+  <button type="button" class="btn fade" style="animation-delay:1.6s" data-go="s2">Open it</button>
+</section>
+
+<style>
+.dots{display:flex;gap:14px;justify-content:center;margin:22px 0}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--rose);transition:background .2s}
+.dots i.on{background:var(--rose)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}
+.key{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:var(--ink);font:500 26px Inter,sans-serif;cursor:pointer}
+.key:active{background:rgba(242,167,184,.25)}
+</style>
+<!-- 2. secret code -->
+<section class="step" id="s2" hidden>
+  <h2>This is <em>only</em> for you.</h2>
+  <p class="soft" id="codehint">Enter the secret code 🔐</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+</section>
+
+<style>
+.lines p{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,6vw,32px);line-height:1.35;margin:0 0 14px;opacity:0;animation:inn 1s ease forwards}
+</style>
+<!-- 3. hey you -->
+<section class="step lines" id="s3" hidden>
+  <p style="animation-delay:.3s"><em>Hey you.</em></p>
+  <p style="animation-delay:1.6s">I could have just texted you happy birthday…</p>
+  <p style="animation-delay:3.2s">but you only turn 22 once,</p>
+  <p style="animation-delay:4.6s">so I made you this instead 🤍</p>
+  <div class="fade" style="animation-delay:6s"><button type="button" class="btn" data-go="s4">Continue</button></div>
+</section>
+
+<style>
+.answers{display:flex;gap:16px;justify-content:center;align-items:center;min-height:70px;margin-top:20px}
+</style>
+<!-- 4. stubborn question -->
+<section class="step" id="s4" hidden>
+  <h2>But first… <em>do you love me?</em> 🙄</h2>
+  <div class="answers">
+    <button type="button" class="btn" id="yes" style="margin:0">Yes 🤍</button>
+    <button type="button" class="ghost" id="no">No</button>
+  </div>
+  <p class="soft" id="sass" aria-live="polite"></p>
+</section>
+
+<style>
+.letter{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(242,167,184,.25);border-radius:20px;padding:28px 22px}
+.letter h2{text-align:center}
+.letter p{margin:0 0 14px}
+.letter p.typing::after{content:"|";color:var(--rose)}
+</style>
+<!-- 5. the letter -->
+<section class="step" id="s5" hidden>
+  <div class="letter" id="letter">
+    <h2>Happy birthday, <em>C22</em> ❤️</h2>
+    <p>I wish you a happy 22nd birthday! I wish I could be there to celebrate with you, but unfortunately, I won’t be. I hope you know how proud I am of you, not just for how far you’ve come, but for the hard work you’ve put into your personal life and everything you’re building for yourself. I know you’re proud of yourself too, and you should be.</p>
+    <p>I honestly don’t have much to say today. I just want you to enjoy your day, appreciate yourself and give yourself a special treat. You’ve earned it.</p>
+    <p>Happy birthday once again. ❤️</p>
+  </div>
+  <p class="soft" id="skip">Tap the letter to show it all</p>
+  <button type="button" class="btn" data-go="s6" id="letterNext" hidden>Continue</button>
+</section>
+
+<style>
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%;padding:4px 0}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{flex:0 0 74%;max-width:290px;margin:0;scroll-snap-align:center;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;border:1px solid rgba(242,167,184,.3)}
+.gallery img,.gallery video{width:100%;height:100%;object-fit:cover;display:block}
+.arrows{display:flex;gap:14px;margin-top:14px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:var(--ink);font-size:24px;cursor:pointer}
+</style>
+<!-- 6. memories -->
+<section class="step" id="s6" hidden>
+  <h2>A few of my <em>favourite</em> moments with you</h2>
+  <p class="soft">Swipe 🤍 tap a video to play it</p>
+  <div class="gallery" id="gallery">
+        <figure><img src="us-photo.jpg" alt="The two of us" loading="lazy"></figure>
+        <figure><video src="us1.mp4" poster="us1.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us2.mp4" poster="us2.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us3.mp4" poster="us3.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us4.mp4" poster="us4.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us5.mp4" poster="us5.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us6.mp4" poster="us6.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us7.mp4" poster="us7.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us8.mp4" poster="us8.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us9.mp4" poster="us9.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us10.mp4" poster="us10.jpg" controls playsinline preload="none"></video></figure>
+        <figure><video src="us11.mp4" poster="us11.jpg" controls playsinline preload="none"></video></figure>
+        <figure><img src="us-photo2.jpg" alt="The two of us" loading="lazy"></figure>
+        <figure><video src="us12.mp4" poster="us12.jpg" controls playsinline preload="none"></video></figure>
+  </div>
+  <div class="arrows">
+    <button type="button" id="prev" aria-label="Previous">‹</button>
+    <button type="button" id="next" aria-label="Next">›</button>
+  </div>
+  <button type="button" class="btn" data-go="s7">Continue</button>
+</section>
+
+<style>
+.opts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:360px;margin-top:10px}
+.opt{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--ink);border-radius:16px;padding:15px 16px;font:500 16px Inter,sans-serif;cursor:pointer;transition:transform .2s,opacity .35s,border-color .2s}
+.opt:hover{border-color:var(--rose)}
+.opt.right{border-color:var(--rose);background:rgba(242,167,184,.18)}
+.opt.wrong{animation:shake .4s;border-color:#ff6b6b}
+.opt.gone{opacity:0;transform:scale(.8);pointer-events:none}
+.reply{min-height:1.7em;margin:16px 0 0;font-size:17px;color:var(--rose)}
+.bar{width:100%;max-width:360px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);margin-bottom:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .4s}
+</style>
+<!-- 7. silly questions -->
+<section class="step" id="s7" hidden>
+  <svg class="cat small" viewBox="0 0 120 110" aria-hidden="true">
+    <path d="M22 40 L30 8 L50 28 Z M98 40 L90 8 L70 28 Z" fill="#f4a261"/>
+    <path d="M28 32 L32 16 L44 28 Z M92 32 L88 16 L76 28 Z" fill="#ffc1d6"/>
+    <ellipse cx="60" cy="62" rx="44" ry="38" fill="#f4a261"/>
+    <circle cx="44" cy="60" r="5" fill="#2b2b2b"/><circle cx="76" cy="60" r="5" fill="#2b2b2b"/>
+    <circle cx="46" cy="58" r="1.6" fill="#fff"/><circle cx="78" cy="58" r="1.6" fill="#fff"/>
+    <ellipse cx="34" cy="72" rx="7" ry="4.5" fill="#ff8fb7" opacity=".7"/><ellipse cx="86" cy="72" rx="7" ry="4.5" fill="#ff8fb7" opacity=".7"/>
+    <path d="M56 70 L64 70 L60 74 Z" fill="#e76f51"/>
+    <path d="M60 74 Q55 80 50 76 M60 74 Q65 80 70 76" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M96 14 C96 8 104 6 106 12 C108 6 116 8 116 14 C116 22 106 26 106 30 C106 26 96 22 96 14 Z" fill="#e0245e"/>
+  </svg>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="soft" id="qcount"></p>
+  <h2 id="qtitle"></h2>
+  <div class="opts" id="opts"></div>
+  <p class="reply" id="reply" aria-live="polite"></p>
+</section>
+<section class="step" id="s8" hidden>
+  <h2>Results: <em>100%</em> 💯</h2>
+  <p style="font-size:17px">You passed the girlfriend test 😌</p>
+  <p class="soft">(I fixed your wrong answers for you. You're welcome 💅)</p>
+  <button type="button" class="btn" id="toEnd">One last thing 🤍</button>
+</section>
+
+<!-- 10. the end -->
+<section class="step" id="s10" hidden>
+  <svg class="cat" viewBox="0 0 120 110" aria-hidden="true">
+    <path d="M22 40 L30 8 L50 28 Z M98 40 L90 8 L70 28 Z" fill="#f4a261"/>
+    <path d="M28 32 L32 16 L44 28 Z M92 32 L88 16 L76 28 Z" fill="#ffc1d6"/>
+    <ellipse cx="60" cy="62" rx="44" ry="38" fill="#f4a261"/>
+    <circle cx="44" cy="60" r="5" fill="#2b2b2b"/><circle cx="76" cy="60" r="5" fill="#2b2b2b"/>
+    <circle cx="46" cy="58" r="1.6" fill="#fff"/><circle cx="78" cy="58" r="1.6" fill="#fff"/>
+    <ellipse cx="34" cy="72" rx="7" ry="4.5" fill="#ff8fb7" opacity=".7"/><ellipse cx="86" cy="72" rx="7" ry="4.5" fill="#ff8fb7" opacity=".7"/>
+    <path d="M56 70 L64 70 L60 74 Z" fill="#e76f51"/>
+    <path d="M60 74 Q55 80 50 76 M60 74 Q65 80 70 76" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M96 14 C96 8 104 6 106 12 C108 6 116 8 116 14 C116 22 106 26 106 30 C106 26 96 22 96 14 Z" fill="#e0245e"/>
+  </svg>
+  <h1>Happy 22nd birthday, <em>C22</em> 🤍</h1>
+  <p class="soft" style="font-size:16px">29 December 2004, the day the world got a little better.</p>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:24px;margin-top:26px"><em>your sweet, stubborn girlfriend</em> 😌</p>
+  <button type="button" class="ghost" id="again" style="margin-top:22px">Watch it again ↺</button>
+</section>
+
+<script>
+{
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+
+  // ---------- stars that form a heart ----------
+  const sky = $("sky"), sc = sky.getContext("2d");
+  let W, H, D = devicePixelRatio || 1, mode = "drift";
+  const stars = [];
+  function resize() { W = innerWidth; H = innerHeight; sky.width = W * D; sky.height = H * D; sc.setTransform(D, 0, 0, D, 0, 0); }
+  resize(); addEventListener("resize", resize);
+  for (let i = 0; i < 240; i++) {
+    const t = Math.PI * 2 * i / 200;
+    stars.push({ x: Math.random() * W, y: Math.random() * H, t, r: Math.random() * 1.4 + 0.4, p: Math.random() * 6, free: i >= 200,
+      fx: Math.random(), fy: Math.random(), v: 0.02 + Math.random() * 0.05 });
+  }
+  function heartPoint(t) {
+    const s = Math.min(W, H) / 42;
+    return { x: W / 2 + 16 * Math.sin(t) ** 3 * s, y: H * 0.36 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s };
+  }
+  function drawSky(time) {
+    sc.clearRect(0, 0, W, H);
+    stars.forEach(s => {
+      let tx, ty;
+      if (mode === "heart" && !s.free) { const p = heartPoint(s.t); tx = p.x; ty = p.y; }
+      else { s.fy -= s.v / 1000; if (s.fy < 0) s.fy = 1; tx = s.fx * W; ty = s.fy * H; }
+      s.x += (tx - s.x) * (calm ? 1 : 0.035); s.y += (ty - s.y) * (calm ? 1 : 0.035);
+      const a = 0.45 + 0.55 * Math.abs(Math.sin(time / 900 + s.p));
+      sc.fillStyle = mode === "heart" && !s.free ? `rgba(242,167,184,${a})` : `rgba(255,255,255,${a * 0.8})`;
+      sc.beginPath(); sc.arc(s.x, s.y, s.r, 0, 7); sc.fill();
+    });
+    requestAnimationFrame(drawSky);
+  }
+  requestAnimationFrame(drawSky);
+
+  // ---------- confetti ----------
+  const fx = $("fx"), cx = fx.getContext("2d");
+  let bits = [];
+  function fsize() { fx.width = innerWidth * D; fx.height = innerHeight * D; }
+  fsize(); addEventListener("resize", fsize);
+  function burst(x = 0.5, y = 0.45, n = 160) {
+    if (calm) return;
+    const pal = ["#f2a7b8", "#e7849b", "#ffffff", "#f6d58e", "#c9b6ff"];
+    const start = !bits.length;
+    for (let i = 0; i < n; i++) bits.push({ x: x * fx.width, y: y * fx.height, vx: (Math.random() - 0.5) * 18 * D, vy: (Math.random() * -15 - 4) * D, s: (4 + Math.random() * 6) * D, r: Math.random() * 6, c: pal[i % pal.length] });
+    if (start) requestAnimationFrame(tick);
+  }
+  function tick() {
+    cx.clearRect(0, 0, fx.width, fx.height);
+    bits.forEach(b => { b.vy += 0.3 * D; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.r += 0.12; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); cx.restore(); });
+    bits = bits.filter(b => b.y < fx.height + 40);
+    if (bits.length) requestAnimationFrame(tick);
+  }
+
+  // ---------- moving between steps ----------
+  const steps = [...document.querySelectorAll(".step")], onShow = {};
+  function go(id) {
+    steps.forEach(s => s.hidden = s.id !== id);
+    if (id !== "s1") mode = "drift";
+    scrollTo(0, 0);
+    document.querySelectorAll("video").forEach(v => v.pause());
+    if (onShow[id]) onShow[id]();
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+
+  // ---------- 2. secret code: his birthday (29 12) ----------
+  const CODE = "2912";
+  let typed = "", wrong = 0;
+  const dots = [...$("dots").children];
+  $("pad").innerHTML = ["1","2","3","4","5","6","7","8","9","","0","⌫"].map(k => k ? `<button type="button" class="key" data-k="${k}" aria-label="${k === "⌫" ? "Delete" : k}">${k}</button>` : "<span></span>").join("");
+  $("pad").addEventListener("click", e => {
+    const b = e.target.closest(".key"); if (!b) return;
+    const k = b.dataset.k;
+    if (k === "⌫") typed = typed.slice(0, -1);
+    else if (typed.length < 4) typed += k;
+    dots.forEach((d, i) => d.classList.toggle("on", i < typed.length));
+    if (typed.length === 4) {
+      if (typed === CODE) { $("codehint").textContent = "Welcome in 🤍"; burst(0.5, 0.4, 80); setTimeout(() => go("s3"), 700); }
+      else {
+        wrong++;
+        $("codehint").textContent = wrong < 2 ? "Nope 😏 try again" : "Hint: the day you were born 🎂 (day + month)";
+        $("dots").classList.remove("shake"); void $("dots").offsetWidth; $("dots").classList.add("shake");
+        setTimeout(() => { typed = ""; dots.forEach(d => d.classList.remove("on")); }, 400);
+      }
+    }
+  });
+
+  // ---------- 4. the stubborn question ----------
+  const yes = $("yes"), no = $("no"), sass = $("sass");
+  const lines = ["Wrong answer 😤", "Try again, I'm stubborn 💅", "That button doesn't work 🙂", "Nope. Not accepting that 😌", "You know the answer 😏", "I can do this all night 🤍"];
+  let tries = 0;
+  function dodge(e) {
+    e.preventDefault();
+    sass.textContent = lines[tries++ % lines.length];
+    yes.style.transform = `scale(${1 + Math.min(tries, 7) * 0.2})`;
+    no.style.position = "fixed"; no.style.zIndex = 40;
+    no.style.left = 10 + Math.random() * (innerWidth - no.offsetWidth - 20) + "px";
+    no.style.top = 10 + Math.random() * (innerHeight - no.offsetHeight - 20) + "px";
+  }
+  no.addEventListener("pointerenter", dodge);
+  no.addEventListener("click", dodge);
+  yes.addEventListener("click", () => { no.remove(); sass.textContent = "Good answer 😌"; burst(0.5, 0.5, 200); setTimeout(() => go("s5"), 900); });
+
+  // ---------- 5. the letter types itself ----------
+  const paras = [...document.querySelectorAll("#letter p")], full = paras.map(p => p.textContent);
+  let typing = false;
+  function done() { typing = false; paras.forEach((p, i) => { p.textContent = full[i]; p.classList.remove("typing"); }); $("skip").hidden = true; $("letterNext").hidden = false; }
+  onShow.s5 = () => {
+    if (calm) return done();
+    typing = true; paras.forEach(p => p.textContent = "");
+    let pi = 0, ci = 0;
+    (function step() {
+      if (!typing) return;
+      if (pi >= paras.length) return done();
+      paras[pi].classList.add("typing");
+      paras[pi].textContent = full[pi].slice(0, ++ci);
+      if (ci >= full[pi].length) { paras[pi].classList.remove("typing"); pi++; ci = 0; setTimeout(step, 350); } else setTimeout(step, 24);
+    })();
+  };
+  $("letter").addEventListener("click", () => { if (typing) done(); });
+
+  // ---------- 6. gallery ----------
+  const gallery = $("gallery"), items = [...gallery.children];
+  function current() { const mid = gallery.scrollLeft + gallery.clientWidth / 2; let best = 0; items.forEach((el, i) => { if (Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid) < Math.abs(items[best].offsetLeft + items[best].offsetWidth / 2 - mid)) best = i; }); return best; }
+  function slide(d) { items[Math.min(items.length - 1, Math.max(0, current() + d))].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); }
+  $("prev").addEventListener("click", () => slide(-1));
+  $("next").addEventListener("click", () => slide(1));
+  gallery.querySelectorAll("video").forEach(v => v.addEventListener("play", () => gallery.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); })));
+
+  // ---------- 7. silly questions ----------
+  const QS = [
+    { q: "Who’s the <em>boss</em> in this relationship? 👑", o: [["Me 😎", 0, "LOL. Cute. Try again 😂"], ["You 💅", 1, "Correct. Glad we agree 😌"]] },
+    { q: "Who’s the <em>prettiest</em> person you know?", o: [["My mum", 0, "Nice try 🙄 but no"], ["Me", 0, "Birthday or not… no 😂"], ["You, obviously 😍", 1, "Smart boy 🤍"]] },
+    { q: "How much do you <em>love</em> me?", o: [["A little 🤏", 0, "A LITTLE?? 😤"], ["A lot ❤️", 1, "Only a lot? …I’ll take it 😏"], ["More than jollof 🍗", 1, "Wow. That’s serious love 🥹"]] },
+    { q: "I’m angry and ignoring your texts. <em>What do you do?</em>", o: [["Wait for you to calm down", 0, "Wrong. Very wrong 😭"], ["Buy you food 🍔", 1, "You know me so well 😌"], ["Call 100 times 📞", 1, "Yes. Fight for me 😂"]] },
+    { q: "Who’s the better <em>driver</em>? 🚗", o: [["Me, obviously 😎", 1, "Okay… it’s your birthday, I’ll let you have this one 🙄"], ["You 💅", 1, "Aww, thank you 😌"]] },
+    { q: "Who’s more <em>stubborn</em>?", o: [["Me", 0, "Liar 😂"], ["You", 1, "…I’ll allow it 😤"]] },
+    { q: "Last one: will you love me <em>forever</em>? 🤍", o: [["Yes 🤍", 1, "Correct answer 😌"], ["Forever and ever 🤍", 1, "Even better 🥹"]] }
+  ];
+  let qi = 0, busy = false;
+  function showQ() {
+    const q = QS[qi];
+    $("qcount").textContent = `Question ${qi + 1} of ${QS.length}`;
+    $("bar").style.width = (qi / QS.length * 100) + "%";
+    $("qtitle").innerHTML = q.q;
+    $("reply").textContent = "";
+    $("opts").innerHTML = q.o.map((o, i) => `<button type="button" class="opt" data-i="${i}">${o[0]}</button>`).join("");
+    busy = false;
+  }
+  onShow.s7 = () => { qi = 0; showQ(); };
+  $("opts").addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b || busy) return;
+    const [, ok, reply] = QS[qi].o[+b.dataset.i];
+    $("reply").textContent = reply;
+    if (!ok) {
+      b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong");
+      setTimeout(() => b.classList.add("gone"), 600);
+      setTimeout(() => b.remove(), 950);
+      return;
+    }
+    busy = true;
+    b.classList.add("right");
+    burst(0.5, 0.55, 60);
+    setTimeout(() => {
+      if (++qi < QS.length) showQ();
+      else { $("bar").style.width = "100%"; burst(0.5, 0.4, 220); go("s8"); }
+    }, 1500);
+  });
+  $("toEnd").addEventListener("click", () => { go("s10"); burst(0.5, 0.35, 220); });
+
+  
+  $("again").addEventListener("click", () => location.reload());
+}
+</script>
+</body>
+</html>
